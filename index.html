@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>On-ConPlat Messenger</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:linear-gradient(135deg,#833AB4,#FD1D1D,#FCAF45);
+min-height:100vh;
+}
+
+/* NAVBAR */
+
+.navbar{
+background:linear-gradient(90deg,#833AB4,#FD1D1D,#FCAF45);
+padding:15px;
+display:none;
+text-align:center;
+}
+
+.navbar a{
+color:white;
+margin:15px;
+text-decoration:none;
+font-weight:bold;
+font-size:16px;
+}
+
+/* PAGES */
+
+.page{
+display:none;
+padding:20px;
+color:white;
+}
+
+/* REGISTER PAGE */
+
+#registerPage{
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.register-box{
+background:white;
+padding:40px;
+border-radius:15px;
+width:300px;
+text-align:center;
+box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+.register-box h1{
+color:#833AB4;
+margin-bottom:10px;
+}
+
+/* INPUT */
+
+input{
+display:block;
+margin:10px auto;
+padding:10px;
+width:220px;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+/* BUTTON */
+
+button{
+padding:10px 16px;
+background:linear-gradient(90deg,#833AB4,#FD1D1D,#FCAF45);
+color:white;
+border:none;
+border-radius:20px;
+cursor:pointer;
+font-weight:bold;
+}
+
+/* CHAT CONTAINER */
+
+.chat-container{
+width:320px;
+height:520px;
+background:black;
+border-radius:12px;
+box-shadow:0 0 15px rgba(0,0,0,0.3);
+display:flex;
+flex-direction:column;
+}
+
+/* HEADER */
+
+.chat-header{
+background:linear-gradient(90deg,#833AB4,#FD1D1D,#FCAF45);
+color:white;
+padding:12px;
+border-radius:12px 12px 0 0;
+font-weight:bold;
+}
+
+/* CHAT AREA */
+
+.chat-box{
+flex:1;
+padding:15px;
+overflow-y:auto;
+display:flex;
+flex-direction:column;
+scroll-behavior:smooth;
+}
+
+/* MESSAGE ROW */
+
+.message-row{
+display:flex;
+margin:6px 0;
+align-items:flex-end;
+animation:fadeIn .3s ease;
+}
+
+/* PROFILE */
+
+.avatar{
+width:28px;
+height:28px;
+border-radius:50%;
+background:#ccc;
+margin-right:6px;
+}
+
+/* MESSAGE */
+
+.message{
+padding:10px 14px;
+border-radius:18px;
+max-width:65%;
+font-size:14px;
+word-wrap:break-word;
+}
+
+/* USER */
+
+.user-row{
+justify-content:flex-end;
+}
+
+.user{
+background:linear-gradient(90deg,#833AB4,#FD1D1D);
+color:white;
+border-bottom-right-radius:4px;
+}
+
+/* BOT */
+
+.bot{
+background:#555555;
+border-bottom-left-radius:4px;
+}
+
+/* TIMESTAMP */
+
+.time{
+font-size:10px;
+color:gray;
+margin-top:2px;
+}
+
+/* INPUT AREA */
+
+.input-area{
+display:flex;
+padding:10px;
+border-top:1px solid #ddd;
+}
+
+.input-area input{
+flex:1;
+padding:10px;
+border-radius:20px;
+border:1px solid #ccc;
+outline:none;
+margin:0;
+}
+
+.input-area button{
+margin-left:8px;
+border-radius:20px;
+padding:10px 16px;
+}
+
+/* TYPING */
+
+.typing{
+font-size:12px;
+color:gray;
+margin-left:5px;
+}
+
+/* ANIMATION */
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(10px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- REGISTER -->
+
+<div id="registerPage">
+
+<div class="register-box">
+
+<h1>On-ConPlat</h1>
+<p>Create your account</p>
+
+<input type="number" placeholder="Code Number">
+<input type="password" placeholder="Password">
+
+<button onclick="registerUser()">Register</button>
+
+</div>
+
+</div>
+
+<!-- NAVBAR -->
+
+<div class="navbar" id="navbar">
+<a href="#" onclick="showPage('home')">Home</a>
+<a href="#" onclick="showPage('chat')">Chat</a>
+</div>
+
+<!-- HOME -->
+
+<div id="home" class="page">
+
+<h2>Welcome to On-ConPlat</h2>
+
+<p>
+On-ConPlat is an online platform designed to help individuals express their personal concerns, struggles, and emotional challenges in a safe digital environment. 
+Users can communicate their experiences and receive supportive responses that may guide them toward better understanding their situation.
+The system encourages open conversation and helps people feel heard while providing guidance and emotional support.
+</p>
+
+</div>
+
+<!-- CHAT -->
+
+<div id="chat" class="page">
+
+<h2>Messenger</h2>
+
+<div class="chat-container">
+
+<div class="chat-header">Guidance</div>
+
+<div class="chat-box" id="chatBox"></div>
+
+<div class="input-area">
+<input type="text" id="messageInput" placeholder="Type a message...">
+<button onclick="sendMessage()">➤</button>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* REGISTER */
+
+function registerUser(){
+document.getElementById("registerPage").style.display="none";
+document.getElementById("navbar").style.display="block";
+showPage("home");
+}
+
+/* NAVIGATION */
+
+function showPage(pageId){
+
+var pages=document.getElementsByClassName("page");
+
+for(var i=0;i<pages.length;i++){
+pages[i].style.display="none";
+}
+
+document.getElementById(pageId).style.display="block";
+
+}
+
+/* ENTER SEND */
+
+document.addEventListener("DOMContentLoaded",function(){
+
+document.getElementById("messageInput").addEventListener("keypress",function(e){
+
+if(e.key==="Enter"){
+sendMessage();
+}
+
+});
+
+});
+
+/* TIME */
+
+function getTime(){
+
+let d=new Date();
+return d.getHours()+":"+("0"+d.getMinutes()).slice(-2);
+
+}
+
+/* SEND */
+
+function sendMessage(){
+
+const input=document.getElementById("messageInput");
+const text=input.value.trim();
+
+if(text==="") return;
+
+const row=document.createElement("div");
+row.classList.add("message-row","user-row");
+
+const msg=document.createElement("div");
+msg.classList.add("message","user");
+msg.innerText=text;
+
+const time=document.createElement("div");
+time.classList.add("time");
+time.innerText=getTime();
+
+row.appendChild(msg);
+msg.appendChild(time);
+
+document.getElementById("chatBox").appendChild(row);
+
+input.value="";
+
+scrollChat();
+
+/* typing indicator */
+
+const typing=document.createElement("div");
+typing.classList.add("typing");
+typing.id="typing";
+typing.innerText="Guidance is typing...";
+
+document.getElementById("chatBox").appendChild(typing);
+
+scrollChat();
+
+setTimeout(()=>{
+
+typing.remove();
+
+/* BOT */
+
+const botRow=document.createElement("div");
+botRow.classList.add("message-row");
+
+const avatar=document.createElement("div");
+avatar.classList.add("avatar");
+
+const botMsg=document.createElement("div");
+botMsg.classList.add("message","bot");
+botMsg.innerText=getBotResponse(text);
+
+const time=document.createElement("div");
+time.classList.add("time");
+time.innerText=getTime();
+
+botMsg.appendChild(time);
+
+botRow.appendChild(avatar);
+botRow.appendChild(botMsg);
+
+document.getElementById("chatBox").appendChild(botRow);
+
+scrollChat();
+
+},1000);
+
+}
+
+/* SCROLL */
+
+function scrollChat(){
+
+const box=document.getElementById("chatBox");
+box.scrollTop=box.scrollHeight;
+
+}
+
+/* CHATBOT */
+
+function getBotResponse(input){
+
+input=input.toLowerCase();
+
+if(input.includes("hello")||input.includes("hi"))
+return "Hello! Welcome to On-ConPlat. How can I help you today?";
+
+if(input.includes("sad"))
+return "I'm sorry that you're feeling sad. Do you want to talk about what's bothering you?";
+
+if(input.includes("problem"))
+return "You can share your problem here. I'm here to listen and guide you.";
+
+if(input.includes("stress"))
+return "Stress can be difficult to manage. Try taking deep breaths and sharing what's on your mind.";
+
+if(input.includes("thank"))
+return "You're welcome! I'm always here if you need someone to talk to.";
+
+if(input.includes("bye"))
+return "Goodbye! Remember that you are not alone.";
+
+return "Thank you for sharing. If you'd like, you can tell me more about what you're experiencing.";
+
+}
+
+</script>
+
+</body>
+</html>
